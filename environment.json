@@ -1,0 +1,29 @@
+{
+ "schema": "excuse-my-recursion.environment/v1",
+ "studied_et": "2026-12-05 5:46 PM ET",
+ "host": "Mac Studio (96 GB)",
+ "counts": {
+  "desktop_entries": 84,
+  "bot_repos": 21,
+  "gbotar0_apps": 33,
+  "chaucer_icloud_consolidated_apps": 73,
+  "chaucer_icloud_apps": 105,
+  "edgars_ai_applications_groups": 18,
+  "cosmos_registry_chains": 21,
+  "ollama_models": 12
+ },
+ "ollama_models": [
+  "qwen3:30b-a3b",
+  "llama3.3:70b-32k",
+  "llama3.3:70b",
+  "llama3.2:3b",
+  "qwen2.5:7b-instruct",
+  "qwen3-coder:30b",
+  "qwen3.5:latest",
+  "qwen2.5-coder:7b",
+  "qwen2.5:1.5b-instruct",
+  "qwen2.5:0.5b",
+  "gemma4:12b",
+  "embeddinggemma:latest"
+ ]
+}

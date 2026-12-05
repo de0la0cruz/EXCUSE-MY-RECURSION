@@ -1,0 +1,13 @@
+{
+ "schema": "edgar-ai-apps.registry-entry/v1",
+ "name": "EXCUSE MY RECURSION",
+ "slug": "excuse-my-recursion",
+ "group": "group/02-independent-bot-apps",
+ "repo": "https://github.com/de0la0cruz/EXCUSE-MY-RECURSION",
+ "playcard_ids": ["emr.status", "emr.transcribe", "emr.study", "emr.ask", "emr.sync", "emr.cosmos", "emr.serve"],
+ "pointer_only": false,
+ "contains_secrets": false,
+ "visibility": "public",
+ "status": "live",
+ "notes": "Claude's own git tree: its transcribed text, its UI, its study of this environment, and the local 70B model reading it back. Public; scanned on every commit; git + Cosmos connected. Built 2026-12-05."
+}

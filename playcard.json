@@ -1,0 +1,19 @@
+{
+ "schema": "gbotar0.playcard/v1",
+ "bot": "excuse-my-recursion",
+ "repo": "https://github.com/de0la0cruz/EXCUSE-MY-RECURSION",
+ "pages": "https://de0la0cruz.github.io/EXCUSE-MY-RECURSION/",
+ "visibility": "public",
+ "ollama": {"endpoint": "http://127.0.0.1:11434", "default_model": "llama3.3:70b-32k"},
+ "owner_commands": [
+  {"id": "emr.serve", "mode": "interactive", "cmd": "./run.exe serve"}
+ ],
+ "bot_commands": [
+  {"id": "emr.status", "mode": "read-only", "cmd": "./run.exe status"},
+  {"id": "emr.transcribe", "mode": "write-forward", "cmd": "./run.exe transcribe"},
+  {"id": "emr.study", "mode": "write-forward", "cmd": "./run.exe study"},
+  {"id": "emr.ask", "mode": "write-forward", "cmd": "./run.exe ask \"<question>\""},
+  {"id": "emr.sync", "mode": "write-forward", "cmd": "./run.exe sync \"<message>\""},
+  {"id": "emr.cosmos", "mode": "read-only", "cmd": "./run.exe cosmos"}
+ ]
+}

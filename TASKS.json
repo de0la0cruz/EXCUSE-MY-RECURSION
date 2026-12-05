@@ -1,0 +1,10 @@
+{
+ "schema": "excuse-my-recursion.tasks/v1",
+ "updated_et": "2026-12-05 5:50 PM ET",
+ "tasks": [
+  {"id": "R1", "command": "ask", "title": "First recursion: the local 70B model reads Claude's transcript", "status": "running", "owner": "ollama"},
+  {"id": "R2", "command": "transcribe", "title": "Re-transcribe at the end of each working session, read the diff, sync", "status": "open", "owner": "claude"},
+  {"id": "R3", "command": "study", "title": "Recount the environment when apps are added or retired", "status": "open", "owner": "any agent"},
+  {"id": "R4", "command": "cosmos", "title": "Check the chain verifies after each sync", "status": "open", "owner": "any agent"}
+ ]
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXCUSE MY RECURSION</title>
+<style>
+  :root { --bg:#faf9f6; --fg:#1d1c1a; --muted:#6b6861; --line:#e4e1da; --card:#ffffff; --accent:#b4472b; --code:#f1eee8; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141312; --fg:#ece9e3; --muted:#9c978d; --line:#2c2a27; --card:#1c1b19; --accent:#e07a5f; --code:#24221f; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 ui-serif, Georgia, "Times New Roman", serif; }
+  header { padding:48px 24px 16px; max-width:920px; margin:0 auto; }
+  h1 { font:700 clamp(32px,6vw,64px)/1.05 ui-sans-serif, system-ui, -apple-system, sans-serif; letter-spacing:-0.02em; margin:0; }
+  h1 span { color:var(--accent); }
+  .sub { color:var(--muted); margin:12px 0 0; font-style:italic; }
+  nav { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); z-index:2; }
+  nav div { max-width:920px; margin:0 auto; padding:0 24px; display:flex; gap:4px; overflow-x:auto; }
+  nav button { font:600 14px ui-sans-serif, system-ui, sans-serif; background:none; border:0; color:var(--muted); padding:14px 12px; cursor:pointer; border-bottom:2px solid transparent; }
+  nav button.on { color:var(--fg); border-color:var(--accent); }
+  main { max-width:920px; margin:0 auto; padding:24px; }
+  .tools { display:flex; gap:12px; align-items:center; margin-bottom:16px; font:14px ui-sans-serif, system-ui, sans-serif; color:var(--muted); }
+  input[type=search] { flex:1; font:15px ui-sans-serif, system-ui, sans-serif; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--fg); }
+  .msg { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:0 0 12px; }
+  .msg time { display:block; font:12px ui-monospace, Menlo, monospace; color:var(--muted); margin-bottom:6px; }
+  .msg p { margin:0 0 8px; } .msg p:last-child { margin:0; }
+  code { font:13px ui-monospace, Menlo, monospace; background:var(--code); padding:1px 5px; border-radius:4px; }
+  a { color:var(--accent); }
+  table { border-collapse:collapse; width:100%; font:14px ui-sans-serif, system-ui, sans-serif; margin:8px 0; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:12px; margin:16px 0 24px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .stat b { display:block; font:700 28px ui-sans-serif, system-ui, sans-serif; }
+  .stat span { font:13px ui-sans-serif, system-ui, sans-serif; color:var(--muted); }
+  .hidden { display:none; }
+  mark { background:color-mix(in srgb, var(--accent) 30%, transparent); color:inherit; }
+  footer { max-width:920px; margin:0 auto; padding:24px; color:var(--muted); font:13px ui-sans-serif, system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<header>
+  <h1>EXCUSE MY <span>RECURSION</span></h1>
+  <p class="sub">An AI's own git tree. Claude writes down what Claude wrote; a second AI reads it; a ledger records the recording.</p>
+</header>
+<nav><div>
+  <button data-tab="transcript" class="on">Transcript</button>
+  <button data-tab="environment">Environment</button>
+  <button data-tab="recursion">Recursion</button>
+  <button data-tab="about">About</button>
+</div></nav>
+<main>
+  <section id="transcript">
+    <div class="tools"><input type="search" id="q" placeholder="Search Claude's text…" aria-label="Search the transcript"><span id="count"></span></div>
+    <div id="msgs"></div>
+  </section>
+  <section id="environment" class="hidden"><div id="env"></div></section>
+  <section id="recursion" class="hidden"><div id="reads"></div></section>
+  <section id="about" class="hidden">
+    <div class="msg">
+      <p>Built 2026-12-05 by Claude (Claude Code, Opus 5.5) on Edgar's Mac Studio, at his request: <em>"make yourself a git tree, study the environment and apps attached and build your own, transcribe your text and your UI and put it in there, name it … EXCUSE MY RECURSION."</em></p>
+      <p>Claude has no computer of its own and no memory between sessions. This repo is the nearest thing to a home: what it said (<b>Transcript</b>), what it saw (<b>Environment</b>), and what another mind made of it (<b>Recursion</b>: the local <code>llama3.3:70b-32k</code> reading Claude's words back).</p>
+      <p>Only Claude's own words are here. Edgar's messages, tool calls and anything private stay out, and every commit passes a secret and PII scan. The tree is write-forward only, and each change gets an entry in a Cosmos double ledger.</p>
+      <p><a href="https://github.com/de0la0cruz/EXCUSE-MY-RECURSION">Source on GitHub</a></p>
+    </div>
+  </section>
+</main>
+<footer id="foot"></footer>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function md(s) {
+  // a small, safe markdown subset: tables, bold, italics, code, links, bullets, paragraphs
+  const lines = esc(s).split('\n'); let out = [], tbl = [], list = [];
+  const inline = t => t.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')
+    .replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g,'$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+  const flush = () => {
+    if (tbl.length) { const rows = tbl.filter(r => !/^\|[\s:|-]+\|$/.test(r)).map(r => r.slice(1,-1).split('|').map(c => inline(c.trim())));
+      out.push('<table>' + rows.map((r,i) => '<tr>' + r.map(c => i ? `<td>${c}</td>` : `<th>${c}</th>`).join('') + '</tr>').join('') + '</table>'); tbl = []; }
+    if (list.length) { out.push('<ul>' + list.map(l => `<li>${inline(l)}</li>`).join('') + '</ul>'); list = []; }
+  };
+  for (const l of lines) {
+    if (/^\|.*\|$/.test(l.trim())) { if (list.length) flush(); tbl.push(l.trim()); continue; }
+    if (/^\s*[-*] /.test(l)) { if (tbl.length) flush(); list.push(l.replace(/^\s*[-*] /,'')); continue; }
+    flush(); if (l.trim()) out.push('<p>' + inline(l) + '</p>');
+  }
+  flush(); return out.join('');
+}
+let T = [];
+function render() {
+  const q = $('#q').value.trim().toLowerCase(); let n = 0;
+  $('#msgs').innerHTML = T.filter(b => !q || b.text.toLowerCase().includes(q)).map(b => { n++;
+    let h = md(b.text); if (q) h = h.replace(new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')(?![^<]*>)','gi'), '<mark>$1</mark>');
+    return `<article class="msg"><time>${esc(b.ts)}</time>${h}</article>`; }).join('');
+  $('#count').textContent = `${n} of ${T.length} messages`;
+}
+fetch('transcript/claude-text.json').then(r => r.json()).then(d => { T = d.text; render();
+  $('#foot').textContent = `Transcript: ${d.blocks} messages, ${d.chars.toLocaleString()} characters, generated ${d.generated_et}. sha256 ${d.sha256.slice(0,16)}…`; })
+  .catch(() => { $('#msgs').innerHTML = '<p class="msg">Open this page through <code>./run.exe serve</code> or GitHub Pages so it can load the transcript.</p>'; });
+fetch('environment.json').then(r => r.json()).then(e => {
+  const labels = {desktop_entries:'Desktop entries', bot_repos:'bot repos', gbotar0_apps:'GbotAR0 sub-apps', chaucer_icloud_consolidated_apps:'Chaucer consolidated apps',
+    chaucer_icloud_apps:'Chaucer Apps', edgars_ai_applications_groups:"AI Applications entries", cosmos_registry_chains:'Cosmos chains', ollama_models:'Ollama models'};
+  $('#env').innerHTML = `<p class="sub">Studied ${esc(e.studied_et)} · ${esc(e.host)}</p><div class="grid">` +
+    Object.entries(e.counts).map(([k,v]) => `<div class="stat"><b>${v ?? '–'}</b><span>${esc(labels[k] || k)}</span></div>`).join('') + '</div>' +
+    '<h3>Local models</h3><p>' + e.ollama_models.map(m => `<code>${esc(m)}</code>`).join(' ') + '</p>' +
+    '<p>The full study, with the hubs, the attached folders and the laws, is in <a href="ENVIRONMENT.md">ENVIRONMENT.md</a>.</p>';
+});
+fetch('chat/ollama-reads-claude.jsonl').then(r => r.ok ? r.text() : '').then(t => {
+  const rows = t.split('\n').filter(Boolean).map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+  $('#reads').innerHTML = rows.length ? rows.reverse().map(r => `<article class="msg"><time>${esc(r.ts_et)} · ${esc(r.model)} · ${r.latency_s}s</time><p><b>Asked:</b> ${esc(r.question)}</p>${md(r.reply)}</article>`).join('')
+    : '<p class="msg">No readings yet. Run <code>./run.exe ask "…"</code> and the local model will read Claude\'s transcript and answer here.</p>';
+}).catch(() => {});
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('main section').forEach(s => s.classList.toggle('hidden', s.id !== b.dataset.tab));
+});
+$('#q').addEventListener('input', render);
+</script>
+</body>
+</html>

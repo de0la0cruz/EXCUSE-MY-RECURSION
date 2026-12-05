@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# run.exe — EXCUSE MY RECURSION, Claude's own app on Edgar's Mac Studio (2026-12-05, write-forward). See README.md.
+#   ./run.exe status | transcribe | study | ask "question" | serve [port] | sync ["msg"] | cosmos
+APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+command -v python3 >/dev/null 2>&1 || { echo "run.exe: python3 is required" >&2; exit 127; }
+exec python3 "$APP_DIR/scripts/emr.py" "$@"
