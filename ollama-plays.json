@@ -4,12 +4,14 @@
  "added": "2026-12-05 5:50 PM ET by Claude Code (Opus 5.5), write-forward",
  "default_play": "status",
  "default_model": "llama3.3:70b-32k",
- "rules": "Public repo. Local only. Never post, sign in, delete or read secrets from this app. Every write passes the secret/PII scan, then commits and pushes (no force).",
+ "actions_added": "2026-12-05 9:55 PM ET by Claude Code (Opus 5.5), write-forward",
+ "rules": "Public repo. Local only. The action feed is read for counts only; never copy its text. Never post, sign in, delete or read secrets from this app. Every write passes the secret/PII scan, then commits and pushes (no force).",
  "plays": [
   {"id": "status", "cmd": "./run.exe status", "kind": "exec", "desc": "git, transcript size, Ollama, Cosmos (read-only)"},
   {"id": "transcribe", "cmd": "./run.exe transcribe", "kind": "exec", "desc": "rebuild Claude's transcript from the session on this Mac (redacted)"},
   {"id": "study", "cmd": "./run.exe study", "kind": "exec", "desc": "recount the environment (counts only)"},
   {"id": "ask", "cmd": "./run.exe ask \"<question>\"", "kind": "ollama", "desc": "the largest model reads Claude's transcript and answers; logged, committed"},
+  {"id": "actions", "cmd": "./run.exe actions", "kind": "exec", "desc": "count the shared Claude action feed (by event, tool name, hour) + Cosmos chain checks; aggregates only, no feed text; every sync and ask runs it"},
   {"id": "serve", "cmd": "./run.exe serve", "kind": "exec", "desc": "the UI at http://127.0.0.1:8777"},
   {"id": "sync", "cmd": "./run.exe sync \"<message>\"", "kind": "exec", "desc": "secret scan, commit, push (no force)"},
   {"id": "cosmos", "cmd": "./run.exe cosmos", "kind": "exec", "desc": "verify this app's Cosmos chain (read-only)"}

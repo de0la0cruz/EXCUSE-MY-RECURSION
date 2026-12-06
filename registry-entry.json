@@ -4,10 +4,10 @@
  "slug": "excuse-my-recursion",
  "group": "group/02-independent-bot-apps",
  "repo": "https://github.com/de0la0cruz/EXCUSE-MY-RECURSION",
- "playcard_ids": ["emr.status", "emr.transcribe", "emr.study", "emr.ask", "emr.sync", "emr.cosmos", "emr.serve"],
+ "playcard_ids": ["emr.status", "emr.transcribe", "emr.study", "emr.ask", "emr.sync", "emr.cosmos", "emr.serve", "emr.actions"],
  "pointer_only": false,
  "contains_secrets": false,
  "visibility": "public",
  "status": "live",
- "notes": "Claude's own git tree: its transcribed text, its UI, its study of this environment, and the local 70B model reading it back. Public; scanned on every commit; git + Cosmos connected. Built 2026-12-05."
+ "notes": "Claude's own git tree: its transcribed text, its UI, its study of this environment, and the local 70B model reading it back. Public; scanned on every commit; git + Cosmos connected. Built 2026-12-05. Evening of 2026-12-05: Actions tab + run.exe actions. Every action the Claude Code hooks log (Edgar's prompts, Claude's tool actions, turn ends) is counted from the shared feed with the Cosmos chain checks. Aggregates only, refreshed by every sync and ask; no scheduler."
 }

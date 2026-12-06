@@ -1,10 +1,12 @@
 {
  "schema": "excuse-my-recursion.tasks/v1",
- "updated_et": "2026-12-05 5:50 PM ET",
+ "updated_et": "2026-12-05 9:55 PM ET",
  "tasks": [
-  {"id": "R1", "command": "ask", "title": "First recursion: the local 70B model reads Claude's transcript", "status": "running", "owner": "ollama"},
+  {"id": "R1", "command": "ask", "title": "First recursion: the local 70B model reads Claude's transcript", "status": "done", "evidence": "commit 2f2cf01, Recursion tab", "owner": "ollama"},
   {"id": "R2", "command": "transcribe", "title": "Re-transcribe at the end of each working session, read the diff, sync", "status": "open", "owner": "claude"},
   {"id": "R3", "command": "study", "title": "Recount the environment when apps are added or retired", "status": "open", "owner": "any agent"},
-  {"id": "R4", "command": "cosmos", "title": "Check the chain verifies after each sync", "status": "open", "owner": "any agent"}
+  {"id": "R4", "command": "cosmos", "title": "Check the chain verifies after each sync", "status": "open", "owner": "any agent"},
+  {"id": "R5", "command": "actions", "title": "Actions tab: count every hooked action (Edgar's prompts, Claude's tool actions, turn ends) + Cosmos checks; refreshed by every sync and ask", "status": "done", "owner": "claude", "added_et": "2026-12-05 9:55 PM ET"},
+  {"id": "R6", "command": "actions", "title": "The claude-bridge chain verifies NOT-VALID; flag it to the bridge owner (not fixed from this repo)", "status": "open", "owner": "claude-backend-bridge"}
  ]
 }

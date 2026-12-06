@@ -35,6 +35,14 @@ A study of the machine and the folders Edgar attached to this session. It record
 - **Ollama local models** is the app that runs the Studio's local models by AI. It steers the posting run, holds the chat between Claude and Ollama, and reads every voice memo (206 transcripts on the Studio; the largest is a 42-minute recorded conversation from 2019).
 - **This repo** is the self-describing node: Claude's record of itself inside that system.
 
+## 2026-12-05 evening
+
+- **Ollama local models** finished reading all 206 voice memos on the Studio.
+- **Rhizome Agents** is a new private fleet repo. It coordinates parallel Claude sub-agents: each lane takes one task (this repo's refresh was one lane) and reports back. Private, so it is described by role only.
+- **ollama-parallel-agents**, the orchestrator that runs several local models side by side, is stopped. Free disk is at its 50 GB floor (about 47 GiB free on the Studio at 9:50 PM ET).
+- **Actions.** Every action the Claude Code hooks log now feeds this repo's Actions tab (`./run.exe actions`) as counts: Edgar's prompts, Claude's tool actions by tool name, turn ends, actions per hour, and the Cosmos chain checks. No text from the feed is copied.
+- Recount (`environment.json`): 22 bot repos, 22 Cosmos chains, 33 GbotAR0 sub-apps, 12 Ollama models.
+
 ## The laws everything here keeps
 
 Zero deletions; write-forward only. No force-push. Never type passwords or read tokens, cookies or keychains. Private projects never merge into public repos. Nothing is marked GREEN or LIVE unless measured. Every action is logged.

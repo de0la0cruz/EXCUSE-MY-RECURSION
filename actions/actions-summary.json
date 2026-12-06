@@ -1,32 +1,32 @@
 {
  "schema": "excuse-my-recursion.actions-summary/v1",
- "generated_et": "2026-12-05 9:47 PM ET",
- "generated_utc": "2026-12-06T02:47:05Z",
+ "generated_et": "2026-12-05 9:50 PM ET",
+ "generated_utc": "2026-12-06T02:50:24Z",
  "source": "the shared Claude action feed that the Claude Code hooks write on the studio host (GbotAR0 bridge)",
  "privacy": "aggregates only: counts by hook event, tool name and hour, plus a session count. No summaries, commands, arguments, paths, session ids, prompt text or other free text from the feed.",
  "feed": {
-  "entries": 9014,
+  "entries": 9098,
   "skipped_lines": 0,
   "distinct_sessions": 124,
   "first_utc": "2026-12-03T21:48:54Z",
-  "last_utc": "2026-12-06T02:47:02Z",
+  "last_utc": "2026-12-06T02:50:21Z",
   "first_et": "2026-12-03 4:48 PM ET",
-  "last_et": "2026-12-05 9:47 PM ET"
+  "last_et": "2026-12-05 9:50 PM ET"
  },
  "by_side": {
   "edgar_prompts": 253,
-  "tool_actions": 8484,
+  "tool_actions": 8567,
   "turn_ends": 229,
   "subagent_ends": 15,
-  "task_events": 30,
+  "task_events": 31,
   "other": 3
  },
  "by_hook_event": {
-  "PostToolUse": 8423,
+  "PostToolUse": 8506,
   "UserPromptSubmit": 252,
   "Stop": 228,
   "postToolUse": 61,
-  "TaskEvent": 30,
+  "TaskEvent": 31,
   "SubagentStop": 15,
   "beforeSubmitPrompt": 1,
   "stop": 1,
@@ -34,7 +34,7 @@
   "PreCompact": 1,
   "SessionStart": 1
  },
- "distinct_tools": 61,
+ "distinct_tools": 62,
  "by_tool": [
   {
    "tool": "run_terminal_command",
@@ -46,7 +46,7 @@
   },
   {
    "tool": "Bash",
-   "count": 1030
+   "count": 1085
   },
   {
    "tool": "read_file",
@@ -58,7 +58,7 @@
   },
   {
    "tool": "chrome:browser_batch",
-   "count": 365
+   "count": 366
   },
   {
    "tool": "list_dir",
@@ -66,26 +66,26 @@
   },
   {
    "tool": "ccd_turn:update_plan",
-   "count": 79
+   "count": 81
   },
   {
    "tool": "Write",
-   "count": 67
-  },
-  {
-   "tool": "chrome:file_upload",
-   "count": 53
+   "count": 69
   },
   {
    "tool": "Edit",
-   "count": 46
+   "count": 57
   },
   {
-   "tool": "Grep",
-   "count": 41
+   "tool": "chrome:file_upload",
+   "count": 55
   },
   {
    "tool": "Read",
+   "count": 44
+  },
+  {
+   "tool": "Grep",
    "count": 41
   },
   {
@@ -93,16 +93,16 @@
    "count": 41
   },
   {
+   "tool": "chrome:javascript_tool",
+   "count": 28
+  },
+  {
    "tool": "search_tool",
    "count": 28
   },
   {
-   "tool": "chrome:javascript_tool",
-   "count": 25
-  },
-  {
    "tool": "ToolSearch",
-   "count": 18
+   "count": 20
   },
   {
    "tool": "gmail:search",
@@ -181,6 +181,10 @@
    "count": 3
   },
   {
+   "tool": "chrome:navigate",
+   "count": 3
+  },
+  {
    "tool": "computer-use:app_click",
    "count": 3
   },
@@ -201,10 +205,6 @@
    "count": 2
   },
   {
-   "tool": "chrome:navigate",
-   "count": 2
-  },
-  {
    "tool": "chrome:tabs_create_mcp",
    "count": 2
   },
@@ -222,6 +222,10 @@
   },
   {
    "tool": "PushNotification",
+   "count": 1
+  },
+  {
+   "tool": "SendMessage",
    "count": 1
   },
   {
@@ -286,9 +290,9 @@
   "timezone": "America/New_York",
   "window_start_et": "2026-12-02 22:00",
   "window_end_et": "2026-12-05 21:00",
-  "tools": 8484,
+  "tools": 8567,
   "prompts": 253,
-  "other": 277,
+  "other": 278,
   "distinct_sessions": 124,
   "buckets": [
    {
@@ -719,31 +723,31 @@
    },
    {
     "hour_et": "2026-12-05 21:00",
-    "tools": 408,
+    "tools": 491,
     "prompts": 18,
-    "other": 55
+    "other": 56
    }
   ]
  },
  "cosmos": {
   "claude_bridge": {
    "verify": "NOT-VALID",
-   "entries": 18028,
-   "height": 18015,
-   "last_entry_utc": "2026-12-06T02:47:02Z",
+   "entries": 18196,
+   "height": 18183,
+   "last_entry_utc": "2026-12-06T02:50:21Z",
    "chain_id": "claude-bridge-ledger-1"
   },
   "this_repo": {
    "verify": "VALID",
-   "entries": 8,
-   "height": 7,
-   "last_entry_utc": "2026-12-06T02:37:08Z",
+   "entries": 10,
+   "height": 9,
+   "last_entry_utc": "2026-12-06T02:47:25Z",
    "chain_id": "excuse-my-recursion-ledger-1"
   },
   "registry_chains": 22
  },
  "this_repo": {
   "ollama_reads": 1,
-  "commits": 8
+  "commits": 10
  }
 }
