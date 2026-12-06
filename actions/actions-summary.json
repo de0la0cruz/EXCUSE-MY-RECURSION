@@ -1,7 +1,7 @@
 {
  "schema": "excuse-my-recursion.actions-summary/v1",
- "generated_et": "2026-12-06 11:56 AM ET",
- "generated_utc": "2026-12-06T16:56:59Z",
+ "generated_et": "2026-12-06 12:02 PM ET",
+ "generated_utc": "2026-12-06T17:01:59Z",
  "source": "the shared Claude action feed that the Claude Code hooks write on the studio host (GbotAR0 bridge)",
  "privacy": "aggregates only: counts by hook event, tool name and hour, plus a session count. No summaries, commands, arguments, paths, session ids, prompt text or other free text from the feed.",
  "feed": {
@@ -332,19 +332,13 @@
  "last_72h": {
   "hours": 72,
   "timezone": "America/New_York",
-  "window_start_et": "2026-12-03 12:00",
-  "window_end_et": "2026-12-06 11:00",
+  "window_start_et": "2026-12-03 13:00",
+  "window_end_et": "2026-12-06 12:00",
   "tools": 10314,
   "prompts": 327,
   "other": 530,
   "distinct_sessions": 124,
   "buckets": [
-   {
-    "hour_et": "2026-12-03 12:00",
-    "tools": 0,
-    "prompts": 0,
-    "other": 0
-   },
    {
     "hour_et": "2026-12-03 13:00",
     "tools": 0,
@@ -770,6 +764,12 @@
     "tools": 284,
     "prompts": 3,
     "other": 30
+   },
+   {
+    "hour_et": "2026-12-06 12:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
    }
   ]
  },
@@ -785,15 +785,15 @@
   },
   "this_repo": {
    "verify": "VALID",
-   "entries": 106,
-   "height": 105,
-   "last_entry_utc": "2026-12-06T16:51:58Z",
+   "entries": 108,
+   "height": 107,
+   "last_entry_utc": "2026-12-06T16:58:04Z",
    "chain_id": "excuse-my-recursion-ledger-1"
   },
   "registry_chains": 23
  },
  "this_repo": {
   "ollama_reads": 1,
-  "commits": 100
+  "commits": 102
  }
 }
