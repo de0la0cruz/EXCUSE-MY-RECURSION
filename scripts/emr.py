@@ -266,6 +266,27 @@ def chain_check(path):
     return out
 
 
+def bridge_owner_verify():
+    """The claude-bridge chain's own verifier (claude_bridge.py verify, read-only). The strict Cosmos verifier reads
+    NOT-VALID because of 6 forks written by concurrent hooks before the append lock existed (2026-12-04/05); the bridge
+    froze and audited exactly those forks, so its verifier reads VALID-FORKED while no new fork appears. Only the status
+    word and the fork count are kept."""
+    out = {"owner_verify": "unavailable", "audited_forks": None}
+    script = os.path.join(os.path.dirname(BRIDGE_LEDGER), os.pardir, "claude_bridge.py")
+    if not os.path.exists(script):
+        return out
+    try:
+        r = subprocess.run([sys.executable, script, "verify"], capture_output=True, text=True, timeout=300)
+        led = json.loads(r.stdout).get("ledger", {})
+        if re.fullmatch(r"[A-Z-]{3,20}", str(led.get("status", ""))):
+            out["owner_verify"] = led["status"]
+        if isinstance(led.get("forks"), int):
+            out["audited_forks"] = led["forks"]
+    except Exception:
+        pass
+    return out
+
+
 def refresh_actions():
     from zoneinfo import ZoneInfo
     et = ZoneInfo("America/New_York")
@@ -320,6 +341,7 @@ def refresh_actions():
         reads = 0
     bridge, own = chain_check(BRIDGE_LEDGER), chain_check(LEDGER)
     bridge["chain_id"], own["chain_id"] = "claude-bridge-ledger-1", "excuse-my-recursion-ledger-1"
+    bridge.update(bridge_owner_verify())
     sides = ["edgar_prompts", "tool_actions", "turn_ends", "subagent_ends", "task_events", "other"]
     doc = {"schema": "excuse-my-recursion.actions-summary/v1", "generated_et": ts(), "generated_utc": iso(now),
            "source": "the shared Claude action feed that the Claude Code hooks write on the studio host (GbotAR0 bridge)",
@@ -341,9 +363,9 @@ def refresh_actions():
         f.write("\n")
     s = doc["by_side"]
     return ("actions: %d in the feed (Edgar's prompts %d, tool actions %d, turn ends %d), %d tools, %d sessions; "
-            "claude-bridge chain height %s %s; this chain %s; %s Cosmos chains -> actions/actions-summary.json"
+            "claude-bridge chain height %s %s (own verifier %s); this chain %s; %s Cosmos chains -> actions/actions-summary.json"
             % (entries, s["edgar_prompts"], s["tool_actions"], s["turn_ends"], len(by_tool), len(sessions),
-               bridge["height"], bridge["verify"], own["verify"], chains))
+               bridge["height"], bridge["verify"], bridge.get("owner_verify"), own["verify"], chains))
 
 
 def cmd_actions(args):

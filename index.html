@@ -146,7 +146,7 @@ fetch('actions/actions-summary.json').then(r => r.json()).then(a => {
     stat(n(s.tool_actions), "Claude's tool actions", 'each tool call that finished') + stat(n(s.turn_ends), 'turn ends', 'Claude finished replying') +
     stat(n(s.subagent_ends), 'sub-agent ends') + stat(n(a.feed.distinct_sessions), 'sessions', 'a count; no ids are kept') +
     stat(n(a.distinct_tools), 'tool names') + stat(n(a.cosmos.registry_chains), 'Cosmos chains', 'in the real-time registry') +
-    stat(n(cb.height), 'claude-bridge chain height', 'verify: ' + chk(cb)) + stat(own.verify, 'this repo\'s chain', `height ${own.height ?? '–'} · ${own.entries ?? '–'} entries`) +
+    stat(n(cb.height), 'claude-bridge chain height', 'strict verify: ' + chk(cb) + (cb.owner_verify ? ` · own verifier: ${cb.owner_verify}${cb.audited_forks != null ? ` (${cb.audited_forks} audited pre-lock forks)` : ''}` : '')) + stat(own.verify, 'this repo\'s chain', `height ${own.height ?? '–'} · ${own.entries ?? '–'} entries`) +
     stat(n(a.this_repo.ollama_reads), 'Ollama readings (asks)') + stat(n(a.this_repo.commits), 'commits in this tree', 'at the time of counting') + '</div>';
   // per hour, last 72 h (ET): small multiples, one series each, each on its own scale; hover any hour to read all three
   const series = [['tools', "Claude's tool actions", '--tools'], ['prompts', "Edgar's prompts", '--prompts'], ['other', 'Turn ends and other events', '--other']];
@@ -169,7 +169,7 @@ fetch('actions/actions-summary.json').then(r => r.json()).then(a => {
   html += `<h3>Tool actions by tool</h3><p class="sub">${n(s.tool_actions)} tool actions across ${n(a.distinct_tools)} tool names. Names only; nothing a tool was given or returned is kept.</p>` +
     `<div class="bars">${top.map(bar).join('')}</div>` + (rest.length ? `<details><summary>${rest.length} more tools (${n(rest.reduce((x, t) => x + t.count, 0))} actions)</summary><div class="bars">${rest.map(bar).join('')}</div></details>` : '');
   html += '<h3>By hook event</h3><table><tr><th>Hook event</th><th>Count</th></tr>' + Object.entries(a.by_hook_event).map(([k, v]) => `<tr><td><code>${esc(k)}</code></td><td>${v.toLocaleString()}</td></tr>`).join('') + '</table>' +
-    `<p class="sub">${esc(a.privacy)} This page updates with every <code>./run.exe sync</code>, and so with every <code>ask</code>. The claude-bridge chain's verify result is shown as the verifier reports it.</p>`;
+    `<p class="sub">${esc(a.privacy)} This page updates every 5 minutes (a launchd agent on the Studio runs <code>./run.exe actions</code>; Edgar's bot-repos loop scans, commits and pushes), and with every <code>sync</code> and <code>ask</code>. The claude-bridge chain shows two results as each verifier reports it: the strict Cosmos verifier, and the bridge's own verifier, which accepts exactly the 6 forks written before its append lock existed.</p>`;
   $('#acts').innerHTML = html;
   const cols = [...document.querySelectorAll('#acts .hrs span')];
   cols.forEach(el => el.addEventListener('mouseenter', () => { const i = +el.dataset.i, b = h.buckets[i];
