@@ -2,10 +2,10 @@
   "schema": "gbotar0.claude-backend-pointer/v2",
   "app": "bot-repos/excuse-my-recursion",
   "enabled": true,
-  "bridge_app": "../../GbotAR0/apps/claude-backend-bridge",
-  "rhizome_bridge": "../../GbotAR0/00-Olympus/bridge/RHIZOME-BRIDGE.json",
-  "realtime_feed": "../../GbotAR0/00-Olympus/bridge/claude-actions.jsonl",
-  "cosmos_ledger": "../../GbotAR0/apps/claude-backend-bridge/ledger/cosmos_chain.jsonl",
-  "host_state_template": "../../GbotAR0/state/claude-backend.{host}.json",
+  "bridge_app": "../GbotAR0/apps/claude-backend-bridge",
+  "rhizome_bridge": "../GbotAR0/00-Olympus/bridge/RHIZOME-BRIDGE.json",
+  "realtime_feed": "../GbotAR0/00-Olympus/bridge/claude-actions.jsonl",
+  "cosmos_ledger": "../GbotAR0/apps/claude-backend-bridge/ledger/cosmos_chain.jsonl",
+  "host_state_template": "../GbotAR0/state/claude-backend.{host}.json",
   "chain_id": "claude-bridge-ledger-1"
 }
