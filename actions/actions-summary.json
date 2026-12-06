@@ -1,0 +1,749 @@
+{
+ "schema": "excuse-my-recursion.actions-summary/v1",
+ "generated_et": "2026-12-05 9:47 PM ET",
+ "generated_utc": "2026-12-06T02:47:05Z",
+ "source": "the shared Claude action feed that the Claude Code hooks write on the studio host (GbotAR0 bridge)",
+ "privacy": "aggregates only: counts by hook event, tool name and hour, plus a session count. No summaries, commands, arguments, paths, session ids, prompt text or other free text from the feed.",
+ "feed": {
+  "entries": 9014,
+  "skipped_lines": 0,
+  "distinct_sessions": 124,
+  "first_utc": "2026-12-03T21:48:54Z",
+  "last_utc": "2026-12-06T02:47:02Z",
+  "first_et": "2026-12-03 4:48 PM ET",
+  "last_et": "2026-12-05 9:47 PM ET"
+ },
+ "by_side": {
+  "edgar_prompts": 253,
+  "tool_actions": 8484,
+  "turn_ends": 229,
+  "subagent_ends": 15,
+  "task_events": 30,
+  "other": 3
+ },
+ "by_hook_event": {
+  "PostToolUse": 8423,
+  "UserPromptSubmit": 252,
+  "Stop": 228,
+  "postToolUse": 61,
+  "TaskEvent": 30,
+  "SubagentStop": 15,
+  "beforeSubmitPrompt": 1,
+  "stop": 1,
+  "ClaudeAction": 1,
+  "PreCompact": 1,
+  "SessionStart": 1
+ },
+ "distinct_tools": 61,
+ "by_tool": [
+  {
+   "tool": "run_terminal_command",
+   "count": 3800
+  },
+  {
+   "tool": "write",
+   "count": 1279
+  },
+  {
+   "tool": "Bash",
+   "count": 1030
+  },
+  {
+   "tool": "read_file",
+   "count": 731
+  },
+  {
+   "tool": "grep",
+   "count": 490
+  },
+  {
+   "tool": "chrome:browser_batch",
+   "count": 365
+  },
+  {
+   "tool": "list_dir",
+   "count": 162
+  },
+  {
+   "tool": "ccd_turn:update_plan",
+   "count": 79
+  },
+  {
+   "tool": "Write",
+   "count": 67
+  },
+  {
+   "tool": "chrome:file_upload",
+   "count": 53
+  },
+  {
+   "tool": "Edit",
+   "count": 46
+  },
+  {
+   "tool": "Grep",
+   "count": 41
+  },
+  {
+   "tool": "Read",
+   "count": 41
+  },
+  {
+   "tool": "search_replace",
+   "count": 41
+  },
+  {
+   "tool": "search_tool",
+   "count": 28
+  },
+  {
+   "tool": "chrome:javascript_tool",
+   "count": 25
+  },
+  {
+   "tool": "ToolSearch",
+   "count": 18
+  },
+  {
+   "tool": "gmail:search",
+   "count": 18
+  },
+  {
+   "tool": "Agent",
+   "count": 16
+  },
+  {
+   "tool": "get_command_or_subagent_output",
+   "count": 15
+  },
+  {
+   "tool": "WebFetch",
+   "count": 14
+  },
+  {
+   "tool": "SubagentHandback",
+   "count": 13
+  },
+  {
+   "tool": "Monitor",
+   "count": 12
+  },
+  {
+   "tool": "chrome:tabs_context_mcp",
+   "count": 7
+  },
+  {
+   "tool": "computer-use:computer_batch",
+   "count": 7
+  },
+  {
+   "tool": "Shell",
+   "count": 6
+  },
+  {
+   "tool": "TaskStop",
+   "count": 6
+  },
+  {
+   "tool": "gmail:get_message",
+   "count": 6
+  },
+  {
+   "tool": "computer-use:app_screenshot",
+   "count": 5
+  },
+  {
+   "tool": "gmail:search_emails",
+   "count": 5
+  },
+  {
+   "tool": "computer-use:app_menu",
+   "count": 4
+  },
+  {
+   "tool": "AskUserQuestion",
+   "count": 3
+  },
+  {
+   "tool": "HostNeutralVerify",
+   "count": 3
+  },
+  {
+   "tool": "chrome:find",
+   "count": 3
+  },
+  {
+   "tool": "chrome:get_page_text",
+   "count": 3
+  },
+  {
+   "tool": "chrome:list_connected_browsers",
+   "count": 3
+  },
+  {
+   "tool": "computer-use:app_click",
+   "count": 3
+  },
+  {
+   "tool": "computer-use:open_application",
+   "count": 3
+  },
+  {
+   "tool": "computer-use:release_full_control",
+   "count": 3
+  },
+  {
+   "tool": "computer-use:request_full_control",
+   "count": 3
+  },
+  {
+   "tool": "Skill",
+   "count": 2
+  },
+  {
+   "tool": "chrome:navigate",
+   "count": 2
+  },
+  {
+   "tool": "chrome:tabs_create_mcp",
+   "count": 2
+  },
+  {
+   "tool": "computer-use:app_list_windows",
+   "count": 2
+  },
+  {
+   "tool": "connector:create_file",
+   "count": 2
+  },
+  {
+   "tool": "connector:search_files",
+   "count": 2
+  },
+  {
+   "tool": "PushNotification",
+   "count": 1
+  },
+  {
+   "tool": "WebSearch",
+   "count": 1
+  },
+  {
+   "tool": "browser:javascript_tool",
+   "count": 1
+  },
+  {
+   "tool": "browser:navigate",
+   "count": 1
+  },
+  {
+   "tool": "chrome:computer",
+   "count": 1
+  },
+  {
+   "tool": "chrome:tabs_close_mcp",
+   "count": 1
+  },
+  {
+   "tool": "computer-use:app_ax_find",
+   "count": 1
+  },
+  {
+   "tool": "computer-use:app_batch",
+   "count": 1
+  },
+  {
+   "tool": "computer-use:list_granted_applications",
+   "count": 1
+  },
+  {
+   "tool": "computer-use:request_access",
+   "count": 1
+  },
+  {
+   "tool": "connector:get_file_metadata",
+   "count": 1
+  },
+  {
+   "tool": "gmail:get_thread",
+   "count": 1
+  },
+  {
+   "tool": "gmail:list_drafts",
+   "count": 1
+  },
+  {
+   "tool": "kill_command_or_subagent",
+   "count": 1
+  },
+  {
+   "tool": "web_fetch",
+   "count": 1
+  }
+ ],
+ "last_72h": {
+  "hours": 72,
+  "timezone": "America/New_York",
+  "window_start_et": "2026-12-02 22:00",
+  "window_end_et": "2026-12-05 21:00",
+  "tools": 8484,
+  "prompts": 253,
+  "other": 277,
+  "distinct_sessions": 124,
+  "buckets": [
+   {
+    "hour_et": "2026-12-02 22:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-02 23:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-03 00:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-03 01:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-03 02:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-03 03:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-03 04:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-03 05:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-03 06:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-03 07:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-03 08:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-03 09:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-03 10:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-03 11:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-03 12:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-03 13:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-03 14:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-03 15:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-03 16:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 1
+   },
+   {
+    "hour_et": "2026-12-03 17:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-03 18:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-03 19:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-03 20:00",
+    "tools": 31,
+    "prompts": 5,
+    "other": 10
+   },
+   {
+    "hour_et": "2026-12-03 21:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-03 22:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-03 23:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-04 00:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-04 01:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-04 02:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-04 03:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-04 04:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-04 05:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-04 06:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-04 07:00",
+    "tools": 61,
+    "prompts": 1,
+    "other": 1
+   },
+   {
+    "hour_et": "2026-12-04 08:00",
+    "tools": 25,
+    "prompts": 1,
+    "other": 1
+   },
+   {
+    "hour_et": "2026-12-04 09:00",
+    "tools": 1,
+    "prompts": 1,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-04 10:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-04 11:00",
+    "tools": 2,
+    "prompts": 3,
+    "other": 3
+   },
+   {
+    "hour_et": "2026-12-04 12:00",
+    "tools": 3,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-04 13:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-04 14:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-04 15:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-04 16:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-04 17:00",
+    "tools": 0,
+    "prompts": 1,
+    "other": 2
+   },
+   {
+    "hour_et": "2026-12-04 18:00",
+    "tools": 235,
+    "prompts": 24,
+    "other": 8
+   },
+   {
+    "hour_et": "2026-12-04 19:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-04 20:00",
+    "tools": 61,
+    "prompts": 8,
+    "other": 9
+   },
+   {
+    "hour_et": "2026-12-04 21:00",
+    "tools": 869,
+    "prompts": 13,
+    "other": 20
+   },
+   {
+    "hour_et": "2026-12-04 22:00",
+    "tools": 488,
+    "prompts": 7,
+    "other": 14
+   },
+   {
+    "hour_et": "2026-12-04 23:00",
+    "tools": 559,
+    "prompts": 5,
+    "other": 9
+   },
+   {
+    "hour_et": "2026-12-05 00:00",
+    "tools": 413,
+    "prompts": 7,
+    "other": 14
+   },
+   {
+    "hour_et": "2026-12-05 01:00",
+    "tools": 565,
+    "prompts": 7,
+    "other": 14
+   },
+   {
+    "hour_et": "2026-12-05 02:00",
+    "tools": 576,
+    "prompts": 7,
+    "other": 16
+   },
+   {
+    "hour_et": "2026-12-05 03:00",
+    "tools": 599,
+    "prompts": 6,
+    "other": 9
+   },
+   {
+    "hour_et": "2026-12-05 04:00",
+    "tools": 451,
+    "prompts": 7,
+    "other": 16
+   },
+   {
+    "hour_et": "2026-12-05 05:00",
+    "tools": 600,
+    "prompts": 11,
+    "other": 20
+   },
+   {
+    "hour_et": "2026-12-05 06:00",
+    "tools": 771,
+    "prompts": 7,
+    "other": 16
+   },
+   {
+    "hour_et": "2026-12-05 07:00",
+    "tools": 362,
+    "prompts": 8,
+    "other": 3
+   },
+   {
+    "hour_et": "2026-12-05 08:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-05 09:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-05 10:00",
+    "tools": 194,
+    "prompts": 14,
+    "other": 9
+   },
+   {
+    "hour_et": "2026-12-05 11:00",
+    "tools": 235,
+    "prompts": 1,
+    "other": 1
+   },
+   {
+    "hour_et": "2026-12-05 12:00",
+    "tools": 262,
+    "prompts": 5,
+    "other": 4
+   },
+   {
+    "hour_et": "2026-12-05 13:00",
+    "tools": 159,
+    "prompts": 5,
+    "other": 1
+   },
+   {
+    "hour_et": "2026-12-05 14:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-05 15:00",
+    "tools": 161,
+    "prompts": 12,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-05 16:00",
+    "tools": 275,
+    "prompts": 59,
+    "other": 14
+   },
+   {
+    "hour_et": "2026-12-05 17:00",
+    "tools": 108,
+    "prompts": 7,
+    "other": 4
+   },
+   {
+    "hour_et": "2026-12-05 18:00",
+    "tools": 9,
+    "prompts": 2,
+    "other": 2
+   },
+   {
+    "hour_et": "2026-12-05 19:00",
+    "tools": 1,
+    "prompts": 1,
+    "other": 1
+   },
+   {
+    "hour_et": "2026-12-05 20:00",
+    "tools": 0,
+    "prompts": 0,
+    "other": 0
+   },
+   {
+    "hour_et": "2026-12-05 21:00",
+    "tools": 408,
+    "prompts": 18,
+    "other": 55
+   }
+  ]
+ },
+ "cosmos": {
+  "claude_bridge": {
+   "verify": "NOT-VALID",
+   "entries": 18028,
+   "height": 18015,
+   "last_entry_utc": "2026-12-06T02:47:02Z",
+   "chain_id": "claude-bridge-ledger-1"
+  },
+  "this_repo": {
+   "verify": "VALID",
+   "entries": 8,
+   "height": 7,
+   "last_entry_utc": "2026-12-06T02:37:08Z",
+   "chain_id": "excuse-my-recursion-ledger-1"
+  },
+  "registry_chains": 22
+ },
+ "this_repo": {
+  "ollama_reads": 1,
+  "commits": 8
+ }
+}

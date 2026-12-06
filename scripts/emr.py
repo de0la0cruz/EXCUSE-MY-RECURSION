@@ -12,12 +12,15 @@ transcribe your text and your UI and put it in there, name it ... 'EXCUSE MY REC
                         the recursion: the local Ollama model reads Claude's transcript and answers about it
                         (logged to chat/ollama-reads-claude.jsonl, committed)
   run.exe serve [PORT]  open the UI (index.html) at http://127.0.0.1:PORT (default 8777)
-  run.exe sync ["msg"]  secret/PII scan, then commit + push (never force)
+  run.exe actions       count the shared Claude action feed into actions/actions-summary.json: totals by hook event,
+                        tool names, actions per hour (ET, last 72 h), session count, Cosmos chain checks.
+                        AGGREGATES ONLY: no summaries, commands, arguments, paths, session ids or prompt text
+  run.exe sync ["msg"]  refresh actions, secret/PII scan, then commit + push (never force)
   run.exe cosmos        verify ledger/cosmos_chain.jsonl (read-only)
 
 Public repo: nothing private goes in. Write-forward only.
 """
-import datetime, glob, hashlib, json, os, re, subprocess, sys, time, urllib.request
+import collections, datetime, glob, hashlib, json, os, re, subprocess, sys, time, urllib.request
 
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOME = os.path.expanduser("~")
@@ -30,6 +33,11 @@ TJSON = os.path.join(APP, "transcript", "claude-text.json")
 TMD = os.path.join(APP, "TRANSCRIPT.md")
 ENVJ = os.path.join(APP, "environment.json")
 READS = os.path.join(APP, "chat", "ollama-reads-claude.jsonl")
+LEDGER = os.path.join(APP, "ledger", "cosmos_chain.jsonl")
+ACTS = os.path.join(APP, "actions", "actions-summary.json")
+FEED = os.path.join(HOME, "Desktop", "GbotAR0", "00-Olympus", "bridge", "claude-actions.jsonl")
+BRIDGE_LEDGER = os.path.join(HOME, "Desktop", "GbotAR0", "apps", "claude-backend-bridge", "ledger", "cosmos_chain.jsonl")
+REGISTRY = os.path.join(HOME, ".cosmos-rt", "registry.json")
 
 
 def ts():
@@ -197,12 +205,162 @@ def cmd_serve(args):
     return subprocess.call([sys.executable, "-m", "http.server", port, "--bind", "127.0.0.1"], cwd=APP)
 
 
+# --- actions: Edgar's request, 2026-12-05 evening: "Every action on my end or your end, and every running ask and every
+# tool action goes on Cosmos and updates the app accordingly." The hooks already write each action to the shared feed and
+# the claude-bridge Cosmos chain. This play reads that feed and keeps COUNTS ONLY. The feed holds private text (summaries,
+# commands, paths, session ids, prompts); none of it is ever copied, printed or stored here.
+
+SIDES = {"UserPromptSubmit": "edgar_prompts", "beforeSubmitPrompt": "edgar_prompts",
+         "PostToolUse": "tool_actions", "postToolUse": "tool_actions",
+         "Stop": "turn_ends", "stop": "turn_ends", "SubagentStop": "subagent_ends", "subagentStop": "subagent_ends",
+         "TaskEvent": "task_events"}
+HOUR_KEY = {"edgar_prompts": "prompts", "tool_actions": "tools"}  # everything else counts as "other" per hour
+NAME_OK = re.compile(r"^[A-Za-z][A-Za-z0-9_.:-]{0,59}$")
+SERVER_SHORT = {"claude-in-chrome": "chrome", "Claude_Browser": "browser"}
+
+
+def tool_label(raw, red):
+    """A tool NAME only, shortened (mcp__claude-in-chrome__navigate -> chrome:navigate). Anything that is not a plain name -> 'other'."""
+    if not isinstance(raw, str) or not raw.strip():
+        return None
+    t = raw.strip()
+    if t.startswith("mcp__"):
+        server, _, name = t[5:].partition("__")
+        server = SERVER_SHORT.get(server, server)
+        if re.match(r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-", server):  # connector ids are not names
+            server = "connector"
+        t = server + ":" + name if name else server
+    elif t.startswith("cursor__"):
+        m = re.match(r"^cursor__user-([A-Za-z]+)-(.+?)(?:___\d+)?$", t)
+        t = "%s:%s" % (m.group(1).lower(), m.group(2).replace("_5f", "_")) if m else "cursor:other"
+    elif "__" in t:
+        server, _, name = t.partition("__")
+        t = server + ":" + name
+    return t if NAME_OK.match(t) and red(t) == t else "other"
+
+
+def chain_check(path):
+    """Height and verify result of a Cosmos chain; the verifier's own output is reduced to its status word and entry count."""
+    out = {"verify": "unavailable", "entries": None, "height": None, "last_entry_utc": None}
+    if not os.path.exists(path):
+        out["verify"] = "missing"
+        return out
+    try:
+        with open(path, "rb") as f:
+            f.seek(0, 2)
+            f.seek(max(0, f.tell() - 65536))
+            last = [l for l in f.read().decode("utf-8", "replace").splitlines() if l.strip()][-1]
+        r = json.loads(last)
+        out["height"], out["last_entry_utc"] = r.get("height"), r.get("timestamp")
+    except Exception:
+        pass
+    if os.path.exists(COSMOS):
+        try:
+            words = (subprocess.run([sys.executable, COSMOS, "verify", path], capture_output=True, text=True, timeout=300).stdout.strip().splitlines() or [""])[-1].split()
+            if words and re.fullmatch(r"[A-Z-]{3,20}", words[0]):
+                out["verify"] = words[0]
+            if len(words) > 1 and words[1].isdigit():
+                out["entries"] = int(words[1])
+        except Exception:
+            pass
+    return out
+
+
+def refresh_actions():
+    from zoneinfo import ZoneInfo
+    et = ZoneInfo("America/New_York")
+    red = redactor()
+    by_event, by_side, by_tool = collections.Counter(), collections.Counter(), collections.Counter()
+    sessions, sessions72 = set(), set()
+    now = datetime.datetime.now(datetime.timezone.utc)
+    top = now.replace(minute=0, second=0, microsecond=0)
+    hours = [top - datetime.timedelta(hours=71 - i) for i in range(72)]
+    hourly = {h: collections.Counter() for h in hours}
+    first = last = None
+    entries = skipped = 0
+    if os.path.exists(FEED):
+        for line in open(FEED, encoding="utf-8", errors="replace"):
+            try:
+                r = json.loads(line)
+                stamp = datetime.datetime.strptime(str(r.get("timestamp"))[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=datetime.timezone.utc)
+            except Exception:
+                skipped += 1
+                continue
+            entries += 1
+            ev = r.get("hook_event")
+            ev = ev if isinstance(ev, str) and re.fullmatch(r"[A-Za-z]{1,40}", ev) else "other"
+            side = SIDES.get(ev, "other")
+            by_event[ev] += 1
+            by_side[side] += 1
+            if side == "tool_actions":
+                label = tool_label(r.get("tool_name") or r.get("tool"), red)
+                if label:
+                    by_tool[label] += 1
+            sid = r.get("session_id")
+            if sid:
+                sessions.add(hashlib.sha256(str(sid).encode()).digest())  # only counted, never kept
+            first = stamp if first is None or stamp < first else first
+            last = stamp if last is None or stamp > last else last
+            h = stamp.replace(minute=0, second=0)
+            if h in hourly:
+                hourly[h][HOUR_KEY.get(side, "other")] += 1
+                if sid:
+                    sessions72.add(hashlib.sha256(str(sid).encode()).digest())
+    iso = lambda d: d.strftime("%Y-%m-%dT%H:%M:%SZ") if d else None
+    etf = lambda d: d.astimezone(et).strftime("%Y-%m-%d %-I:%M %p ET") if d else None
+    buckets = [{"hour_et": h.astimezone(et).strftime("%Y-%m-%d %H:00"), "tools": hourly[h]["tools"], "prompts": hourly[h]["prompts"],
+                "other": hourly[h]["other"]} for h in hours]
+    try:
+        chains = len(json.load(open(REGISTRY))["chains"])
+    except Exception:
+        chains = None
+    try:
+        reads = sum(1 for l in open(READS, encoding="utf-8") if l.strip())
+    except OSError:
+        reads = 0
+    bridge, own = chain_check(BRIDGE_LEDGER), chain_check(LEDGER)
+    bridge["chain_id"], own["chain_id"] = "claude-bridge-ledger-1", "excuse-my-recursion-ledger-1"
+    sides = ["edgar_prompts", "tool_actions", "turn_ends", "subagent_ends", "task_events", "other"]
+    doc = {"schema": "excuse-my-recursion.actions-summary/v1", "generated_et": ts(), "generated_utc": iso(now),
+           "source": "the shared Claude action feed that the Claude Code hooks write on the studio host (GbotAR0 bridge)",
+           "privacy": "aggregates only: counts by hook event, tool name and hour, plus a session count. No summaries, commands, arguments, paths, session ids, prompt text or other free text from the feed.",
+           "feed": {"entries": entries, "skipped_lines": skipped, "distinct_sessions": len(sessions), "first_utc": iso(first), "last_utc": iso(last),
+                    "first_et": etf(first), "last_et": etf(last)},
+           "by_side": {k: by_side.get(k, 0) for k in sides},
+           "by_hook_event": dict(by_event.most_common()),
+           "distinct_tools": len(by_tool),
+           "by_tool": [{"tool": k, "count": v} for k, v in sorted(by_tool.items(), key=lambda kv: (-kv[1], kv[0]))],
+           "last_72h": {"hours": 72, "timezone": "America/New_York", "window_start_et": buckets[0]["hour_et"], "window_end_et": buckets[-1]["hour_et"],
+                        "tools": sum(b["tools"] for b in buckets), "prompts": sum(b["prompts"] for b in buckets),
+                        "other": sum(b["other"] for b in buckets), "distinct_sessions": len(sessions72), "buckets": buckets},
+           "cosmos": {"claude_bridge": bridge, "this_repo": own, "registry_chains": chains},
+           "this_repo": {"ollama_reads": reads, "commits": int(git("rev-list", "--count", "HEAD").stdout.strip() or 0)}}
+    os.makedirs(os.path.dirname(ACTS), exist_ok=True)
+    with open(ACTS, "w", encoding="utf-8") as f:
+        json.dump(doc, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    s = doc["by_side"]
+    return ("actions: %d in the feed (Edgar's prompts %d, tool actions %d, turn ends %d), %d tools, %d sessions; "
+            "claude-bridge chain height %s %s; this chain %s; %s Cosmos chains -> actions/actions-summary.json"
+            % (entries, s["edgar_prompts"], s["tool_actions"], s["turn_ends"], len(by_tool), len(sessions),
+               bridge["height"], bridge["verify"], own["verify"], chains))
+
+
+def cmd_actions(args):
+    print(refresh_actions())
+    return 0
+
+
 def git(*a):
     return subprocess.run(["git", "-C", APP] + list(a), capture_output=True, text=True, timeout=120, env=dict(os.environ, GIT_TERMINAL_PROMPT="0"))
 
 
 def sync(args):
     msg = " ".join(args).strip() or "update"
+    try:  # every sync (and so every ask) refreshes the Actions data first
+        print(refresh_actions())
+    except Exception as e:
+        print("actions refresh skipped: %s" % type(e).__name__)
     if os.path.exists(SCAN):
         r = subprocess.run([sys.executable, SCAN, APP], capture_output=True, text=True, timeout=120)
         if r.returncode != 0:
@@ -240,12 +398,18 @@ def cmd_status(args):
         print("  ollama: up at %s" % HOST)
     except Exception:
         print("  ollama: not answering")
+    try:
+        a = json.load(open(ACTS))
+        print("  actions: %d in the feed, last %s (summary from %s; run.exe actions)" % (a["feed"]["entries"], a["feed"]["last_et"], a["generated_et"]))
+    except Exception:
+        print("  actions: not counted yet (run.exe actions)")
     return cmd_cosmos([])
 
 
 def main():
     a = sys.argv[1:]
-    cmds = {"status": cmd_status, "transcribe": cmd_transcribe, "study": cmd_study, "ask": cmd_ask, "serve": cmd_serve, "sync": sync, "cosmos": cmd_cosmos}
+    cmds = {"status": cmd_status, "transcribe": cmd_transcribe, "study": cmd_study, "ask": cmd_ask, "serve": cmd_serve,
+            "actions": cmd_actions, "sync": sync, "cosmos": cmd_cosmos}
     if not a or a[0] not in cmds:
         print(__doc__.split("\n\n", 2)[2].split("Public repo")[0].rstrip())
         return 0 if not a or a[0] in ("--help", "-h") else 2

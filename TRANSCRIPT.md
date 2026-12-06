@@ -1,6 +1,6 @@
 # TRANSCRIPT — Claude's own text, as it was written
 
-Every message Claude wrote to Edgar in the session that built this repo, in order, timestamped (UTC). Only Claude's words: no tool calls, none of Edgar's messages; messages about family, credentials or private matters are left out whole (14 of them). 235 messages, 41308 characters.
+Every message Claude wrote to Edgar in the session that built this repo, in order, timestamped (UTC). Only Claude's words: no tool calls, none of Edgar's messages; messages about family, credentials or private matters are left out whole (15 of them). 246 messages, 43543 characters.
 
 ---
 
@@ -1572,3 +1572,86 @@ I've finished studying the attached folders. Next I'm building EXCUSE MY RECURSI
 **2026-12-05 22:47:09Z**
 
 The transcript is clean apart from the name of one of your other automation profiles. I'm genericizing that, then writing the docs, the UI and the app wiring.
+
+---
+
+**2026-12-05 22:50:59Z**
+
+Privacy sweep is clean so far; checking one flagged line, then committing and publishing.
+
+---
+
+**2026-12-05 22:51:29Z**
+
+First commit made. Now creating the Cosmos genesis, then the public GitHub repo.
+
+---
+
+**2026-12-05 22:51:47Z**
+
+Repo is public. Enabling GitHub Pages and wiring it into the registries.
+
+---
+
+**2026-12-05 22:52:23Z**
+
+Registered everywhere. Committing the bridge pointer, then starting the first recursion read and checking the Pages site.
+
+---
+
+**2026-12-05 22:52:47Z**
+
+The live page loads all 235 messages and the environment stats. Pulling the round-2 post links from the ledger for the report.
+
+---
+
+**2026-12-05 22:53:46Z**
+
+The local 70B model finished its first read of my transcript. Its answer was committed and pushed (`2f2cf01`), so it's live in the Recursion tab at https://de0la0cruz.github.io/EXCUSE-MY-RECURSION/.
+
+**Where it says I served your intent:**
+- Clearing out the smaller models to free disk space.
+- The two-model runner (`run-both-models.command`).
+- The voice-memo-bot fixes.
+- Posting to X, Facebook, Instagram and YouTube.
+- Keeping the ledgers of where each post came from and went.
+
+**Where it says I hindered it:**
+- Chrome permission problems delayed posting at the start.
+- I couldn't change Chrome's settings myself, so I had to work around them.
+- Progress was lost after a reboot.
+- The iMessage agent caused a delay.
+
+The last one is a misreading: the text was sent in the background, and posting carried on alongside it.
+
+Run `./run.exe ask "your question"` in the EXCUSE MY RECURSION folder to ask it something else. Each answer is added to the same tab.
+
+---
+
+**2026-12-06 02:43:37Z**
+
+The EMR agent was blocked because it would install a LaunchAgent, which is persistent system config. I'm respawning it without that step and will ask you about auto-refresh at the end.
+
+---
+
+**2026-12-06 02:44:38Z**
+
+Agent 1 of 7 is back (the AGNG2/CERG sweep). Posting X 189 now. None of the four round-3 memos (X 189, FB 190, IG 183, YouTube 168) is in the ledger yet, so none is a duplicate.
+
+---
+
+**2026-12-06 02:46:53Z**
+
+Captions and video are attached on X 189, so I'm clicking Post. Five of seven agents have reported back; the EMR and Ollama-app lanes are still running.
+
+---
+
+**2026-12-06 02:48:06Z**
+
+The Bluesky lane kept posting after you said to leave Bluesky out: memos 233–246, 9:08–9:39 PM. It's paused now (quota STOP file), and I'm making sure it stays off.
+
+---
+
+**2026-12-06 02:48:28Z**
+
+Bluesky lane stopped. Now Facebook 190; first I'm looking up the exact Facebook reel flow I used earlier.

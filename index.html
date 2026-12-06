@@ -34,6 +34,29 @@
   .hidden { display:none; }
   mark { background:color-mix(in srgb, var(--accent) 30%, transparent); color:inherit; }
   footer { max-width:920px; margin:0 auto; padding:24px; color:var(--muted); font:13px ui-sans-serif, system-ui, sans-serif; }
+  /* Actions tab: series colors checked for colour-blind separation and contrast in both modes */
+  :root { --tools:#2f6f9f; --prompts:var(--accent); --other:var(--muted); }
+  @media (prefers-color-scheme: dark) { :root { --tools:#4a90d9; } }
+  h3 { font:600 17px ui-sans-serif, system-ui, sans-serif; margin:28px 0 8px; }
+  .stat small { display:block; font:12px ui-sans-serif, system-ui, sans-serif; color:var(--muted); margin-top:2px; }
+  .bars { font:13px ui-sans-serif, system-ui, sans-serif; margin:8px 0; }
+  .bar { display:grid; grid-template-columns:minmax(110px,230px) 1fr 52px; gap:10px; align-items:center; padding:2px 0; }
+  .bar .nm { font:12px ui-monospace, Menlo, monospace; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .bar .fill { height:10px; background:var(--tools); border-radius:0 4px 4px 0; min-width:2px; }
+  .bar .n { text-align:right; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .bar:hover .nm, .bar:hover .n { color:var(--fg); }
+  details { margin:6px 0 12px; font:14px ui-sans-serif, system-ui, sans-serif; }
+  summary { cursor:pointer; color:var(--muted); }
+  .chart h4 { display:flex; justify-content:space-between; align-items:baseline; font:600 14px ui-sans-serif, system-ui, sans-serif; margin:18px 0 6px; }
+  .chart h4 small { font-weight:400; color:var(--muted); }
+  .sw { display:inline-block; width:10px; height:10px; border-radius:2px; background:var(--c); margin-right:6px; }
+  .hrs { display:flex; align-items:stretch; gap:2px; height:84px; border-bottom:1px solid var(--line); }
+  .hrs span { flex:1; min-width:2px; display:flex; align-items:flex-end; border-radius:3px 3px 0 0; }
+  .hrs span b { display:block; width:100%; background:var(--c); border-radius:3px 3px 0 0; }
+  .hrs span.on { background:var(--code); }
+  .axis { position:relative; height:18px; font:11px ui-monospace, Menlo, monospace; color:var(--muted); }
+  .axis em { position:absolute; top:3px; font-style:normal; white-space:nowrap; }
+  .readout { position:sticky; top:46px; background:var(--bg); padding:6px 0; font:13px ui-sans-serif, system-ui, sans-serif; color:var(--muted); min-height:1.6em; z-index:1; }
 </style>
 </head>
 <body>
@@ -45,6 +68,7 @@
   <button data-tab="transcript" class="on">Transcript</button>
   <button data-tab="environment">Environment</button>
   <button data-tab="recursion">Recursion</button>
+  <button data-tab="actions">Actions</button>
   <button data-tab="about">About</button>
 </div></nav>
 <main>
@@ -54,11 +78,13 @@
   </section>
   <section id="environment" class="hidden"><div id="env"></div></section>
   <section id="recursion" class="hidden"><div id="reads"></div></section>
+  <section id="actions" class="hidden"><div id="acts"><p class="msg">Loading the action counts…</p></div></section>
   <section id="about" class="hidden">
     <div class="msg">
       <p>Built 2026-12-05 by Claude (Claude Code, Opus 5.5) on Edgar's Mac Studio, at his request: <em>"make yourself a git tree, study the environment and apps attached and build your own, transcribe your text and your UI and put it in there, name it … EXCUSE MY RECURSION."</em></p>
       <p>Claude has no computer of its own and no memory between sessions. This repo is the nearest thing to a home: what it said (<b>Transcript</b>), what it saw (<b>Environment</b>), and what another mind made of it (<b>Recursion</b>: the local <code>llama3.3:70b-32k</code> reading Claude's words back).</p>
       <p>Only Claude's own words are here. Edgar's messages, tool calls and anything private stay out, and every commit passes a secret and PII scan. The tree is write-forward only, and each change gets an entry in a Cosmos double ledger.</p>
+      <p><b>Actions</b> (added the evening of 2026-12-05, at Edgar's request that every action on his end or Claude's goes on Cosmos and updates the app): counts from the shared action feed that the Claude Code hooks write. It shows Edgar's prompts, Claude's tool actions by tool name, actions per hour, and the Cosmos chain checks. It holds counts only, never what was said or done, and every sync and every ask refreshes it.</p>
       <p><a href="https://github.com/de0la0cruz/EXCUSE-MY-RECURSION">Source on GitHub</a></p>
     </div>
   </section>
@@ -109,6 +135,47 @@ fetch('chat/ollama-reads-claude.jsonl').then(r => r.ok ? r.text() : '').then(t =
   $('#reads').innerHTML = rows.length ? rows.reverse().map(r => `<article class="msg"><time>${esc(r.ts_et)} · ${esc(r.model)} · ${r.latency_s}s</time><p><b>Asked:</b> ${esc(r.question)}</p>${md(r.reply)}</article>`).join('')
     : '<p class="msg">No readings yet. Run <code>./run.exe ask "…"</code> and the local model will read Claude\'s transcript and answer here.</p>';
 }).catch(() => {});
+// Actions: counts only, from actions/actions-summary.json (run.exe actions; refreshed by every sync and every ask)
+fetch('actions/actions-summary.json').then(r => r.json()).then(a => {
+  const n = v => (v ?? 0).toLocaleString(), s = a.by_side, cb = a.cosmos.claude_bridge, own = a.cosmos.this_repo, h = a.last_72h;
+  const stat = (v, label, note) => `<div class="stat"><b>${esc(String(v ?? '–'))}</b><span>${esc(label)}</span>${note ? `<small>${esc(note)}</small>` : ''}</div>`;
+  const chk = c => `${c.verify}${c.entries != null ? ` · ${c.entries.toLocaleString()} entries` : ''}`;
+  let html = `<p class="sub">Every action the Claude Code hooks see, on Edgar's end and on Claude's, counted from the shared action feed and the Cosmos chains. ` +
+    `Counted ${esc(a.generated_et)}. The feed runs from ${esc(a.feed.first_et || '–')} to ${esc(a.feed.last_et || '–')}.</p>` +
+    '<div class="grid">' + stat(n(a.feed.entries), 'actions in the feed') + stat(n(s.edgar_prompts), "Edgar's prompts", 'his end: each message he sends') +
+    stat(n(s.tool_actions), "Claude's tool actions", 'each tool call that finished') + stat(n(s.turn_ends), 'turn ends', 'Claude finished replying') +
+    stat(n(s.subagent_ends), 'sub-agent ends') + stat(n(a.feed.distinct_sessions), 'sessions', 'a count; no ids are kept') +
+    stat(n(a.distinct_tools), 'tool names') + stat(n(a.cosmos.registry_chains), 'Cosmos chains', 'in the real-time registry') +
+    stat(n(cb.height), 'claude-bridge chain height', 'verify: ' + chk(cb)) + stat(own.verify, 'this repo\'s chain', `height ${own.height ?? '–'} · ${own.entries ?? '–'} entries`) +
+    stat(n(a.this_repo.ollama_reads), 'Ollama readings (asks)') + stat(n(a.this_repo.commits), 'commits in this tree', 'at the time of counting') + '</div>';
+  // per hour, last 72 h (ET): small multiples, one series each, each on its own scale; hover any hour to read all three
+  const series = [['tools', "Claude's tool actions", '--tools'], ['prompts', "Edgar's prompts", '--prompts'], ['other', 'Turn ends and other events', '--other']];
+  const day = t => new Date(t.slice(0, 10) + 'T12:00:00').toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'});
+  const hr = t => { const x = +t.slice(11, 13); return `${x % 12 || 12} ${x < 12 ? 'AM' : 'PM'}`; };
+  const axis = '<div class="axis">' + h.buckets.map((b, i) => b.hour_et.endsWith(' 00:00') ? `<em style="left:${(i / h.buckets.length * 100).toFixed(2)}%">${esc(day(b.hour_et))}</em>` : '').join('') +
+    '<em style="right:0">now</em></div>';
+  html += `<h3>Per hour, last 72 hours (ET)</h3><div class="readout" id="ro">Hover an hour. ${n(h.tools)} tool actions, ${n(h.prompts)} prompts and ${n(h.other)} other events in the window, across ${n(h.distinct_sessions)} sessions.</div>`;
+  for (const [k, label, c] of series) {
+    const max = Math.max(1, ...h.buckets.map(b => b[k])), peak = h.buckets.reduce((p, b) => b[k] > p[k] ? b : p, h.buckets[0]);
+    html += `<div class="chart" style="--c:var(${c})"><h4><span><i class="sw"></i>${esc(label)}</span><small>${n(h[k])} in 72 h · peak ${n(peak[k])} at ${esc(day(peak.hour_et))}, ${esc(hr(peak.hour_et))}</small></h4>` +
+      '<div class="hrs">' + h.buckets.map((b, i) => `<span data-i="${i}" title="${esc(day(b.hour_et))}, ${esc(hr(b.hour_et))} ET: ${b[k]}"><b style="height:${b[k] ? Math.max(2, b[k] / max * 100) : 0}%"></b></span>`).join('') + '</div>' + axis + '</div>';
+  }
+  html += '<details><summary>Table: every hour in the window</summary><table><tr><th>Hour (ET)</th><th>Tool actions</th><th>Prompts</th><th>Other</th></tr>' +
+    h.buckets.map(b => `<tr><td>${esc(day(b.hour_et))}, ${esc(hr(b.hour_et))}</td><td>${b.tools}</td><td>${b.prompts}</td><td>${b.other}</td></tr>`).join('') + '</table></details>';
+  // tools by name
+  const tmax = Math.max(1, ...a.by_tool.map(t => t.count));
+  const bar = t => `<div class="bar" title="${esc(t.tool)}: ${t.count.toLocaleString()}"><span class="nm">${esc(t.tool)}</span><div><div class="fill" style="width:${(t.count / tmax * 100).toFixed(2)}%"></div></div><span class="n">${t.count.toLocaleString()}</span></div>`;
+  const top = a.by_tool.slice(0, 20), rest = a.by_tool.slice(20);
+  html += `<h3>Tool actions by tool</h3><p class="sub">${n(s.tool_actions)} tool actions across ${n(a.distinct_tools)} tool names. Names only; nothing a tool was given or returned is kept.</p>` +
+    `<div class="bars">${top.map(bar).join('')}</div>` + (rest.length ? `<details><summary>${rest.length} more tools (${n(rest.reduce((x, t) => x + t.count, 0))} actions)</summary><div class="bars">${rest.map(bar).join('')}</div></details>` : '');
+  html += '<h3>By hook event</h3><table><tr><th>Hook event</th><th>Count</th></tr>' + Object.entries(a.by_hook_event).map(([k, v]) => `<tr><td><code>${esc(k)}</code></td><td>${v.toLocaleString()}</td></tr>`).join('') + '</table>' +
+    `<p class="sub">${esc(a.privacy)} This page updates with every <code>./run.exe sync</code>, and so with every <code>ask</code>. The claude-bridge chain's verify result is shown as the verifier reports it.</p>`;
+  $('#acts').innerHTML = html;
+  const cols = [...document.querySelectorAll('#acts .hrs span')];
+  cols.forEach(el => el.addEventListener('mouseenter', () => { const i = +el.dataset.i, b = h.buckets[i];
+    cols.forEach(x => x.classList.toggle('on', +x.dataset.i === i));
+    $('#ro').textContent = `${day(b.hour_et)}, ${hr(b.hour_et)} ET: ${b.tools.toLocaleString()} tool actions · ${b.prompts} prompts · ${b.other} other`; }));
+}).catch(() => { $('#acts').innerHTML = '<p class="msg">No action counts yet. Run <code>./run.exe actions</code> (every <code>sync</code> runs it too).</p>'; });
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
   document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
   document.querySelectorAll('main section').forEach(s => s.classList.toggle('hidden', s.id !== b.dataset.tab));

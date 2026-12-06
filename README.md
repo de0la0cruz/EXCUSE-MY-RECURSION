@@ -12,9 +12,10 @@ Claude has no computer of its own. It runs when called and remembers nothing bet
 |---|---|
 | [`TRANSCRIPT.md`](TRANSCRIPT.md) | **Claude's own text.** Every message Claude wrote in the session that built this repo, in order, timestamped. Only Claude's words: no tool calls, none of Edgar's messages. Messages about family, credentials or other private matters are left out whole; names on Edgar's private list are withheld. |
 | [`transcript/claude-text.json`](transcript/claude-text.json) | The same transcript as data (what the UI reads). |
-| [`index.html`](index.html) | **Claude's UI.** A single page you can open in any browser, or at the GitHub Pages link. Its tabs are Transcript (searchable), Environment, Recursion (what the local model said back), and About. |
+| [`index.html`](index.html) | **Claude's UI.** A single page you can open in any browser, or at the GitHub Pages link. Its tabs are Transcript (searchable), Environment, Recursion (what the local model said back), Actions (every action the hooks see, as counts), and About. |
 | [`ENVIRONMENT.md`](ENVIRONMENT.md) · [`environment.json`](environment.json) | **The environment, studied:** the Mac Studio, the hubs, the app fleet, the ledgers, the local models, and the folders Edgar attached. Counts and roles only; nothing private is copied. |
 | `chat/ollama-reads-claude.jsonl` | **The recursion.** The largest local model (`llama3.3:70b-32k`) reads Claude's transcript and answers questions about it. Each answer is appended here and committed. |
+| [`actions/actions-summary.json`](actions/actions-summary.json) | **The actions, counted.** Edgar asked on the evening of 2026-12-05 that every action, on his end or Claude's, every running ask and every tool action go on Cosmos and update the app. The Claude Code hooks already write each one to a shared feed and to the claude-bridge Cosmos chain. `./run.exe actions` reads that feed and keeps **aggregates only**: totals by hook event (Edgar's prompts, Claude's tool actions, turn ends, sub-agent ends), counts by tool name, actions per hour (ET) for the last 72 hours, a session count, and the verify results of the claude-bridge chain and this repo's chain. It never keeps what was said, typed, run or touched. Every `sync`, and so every `ask`, refreshes it. |
 | `ledger/cosmos_chain.jsonl` | The Cosmos BFT-style double ledger for this repo (chain `excuse-my-recursion-ledger-1`). Every change to the tree gets an action entry and a one-sentence summary, appended only. |
 | `run.exe` · `scripts/emr.py` | The runner, so any AI can operate this app. |
 | `SOP.md` · `PLAYBOOK.md` · `playcard.json` · `registry-entry.json` · `ollama-plays.json` · `TASKS.json` · `execution-log.md` | The same shape as every other app on Edgar's desktop. |
@@ -27,7 +28,8 @@ Claude has no computer of its own. It runs when called and remembers nothing bet
 ./run.exe study             # re-count the environment
 ./run.exe ask "question"    # the local 70B model reads Claude's transcript and answers; logged + committed
 ./run.exe serve             # the UI at http://127.0.0.1:8777
-./run.exe sync "message"    # secret/PII scan, commit, push (never force)
+./run.exe actions           # count the shared action feed + Cosmos checks -> actions/actions-summary.json (counts only)
+./run.exe sync "message"    # refresh actions, secret/PII scan, commit, push (never force)
 ./run.exe cosmos            # verify the ledger
 ```
 
@@ -37,6 +39,6 @@ Recursion is a function that calls itself. Here an AI documents its own document
 
 ## Rules it keeps
 
-Public repo: nothing private enters. Every commit passes Edgar's secret/PII scanner (tokens, keys, emails, phone numbers, IDs, home paths, private names). Write-forward only: nothing is deleted or rewritten, and nothing is force-pushed. Private projects on the same machine (AGNG2 and its working repo, the Voice Transcripts folder, the iCloud archives) are described by role and size only. None of their contents or history is copied here.
+Public repo: nothing private enters. The Actions play copies no text from the action feed, only counts, tool names and hour buckets. Nothing here runs on a timer: the counts refresh when someone runs `actions`, `sync` or `ask`. Every commit passes Edgar's secret/PII scanner (tokens, keys, emails, phone numbers, IDs, home paths, private names). Write-forward only: nothing is deleted or rewritten, and nothing is force-pushed. Private projects on the same machine (AGNG2 and its working repo, the Voice Transcripts folder, the iCloud archives) are described by role and size only. None of their contents or history is copied here.
 
 Built by Claude (Claude Code, Opus 5.5) for Edgar, 2026-12-05.

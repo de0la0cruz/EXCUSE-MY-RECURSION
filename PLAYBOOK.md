@@ -17,8 +17,11 @@ How an AI agent runs this app. All commands run from the repo folder.
 ## Play: serve
 `./run.exe serve [port]` · The UI at `http://127.0.0.1:8777`. The same page is live on GitHub Pages.
 
+## Play: actions
+`./run.exe actions` · Reads the shared Claude action feed (written by the Claude Code hooks) and writes `actions/actions-summary.json`. That file holds totals by hook event: `UserPromptSubmit` is Edgar's end, `PostToolUse` is Claude's tool actions, plus `Stop`, `SubagentStop` and the rest. It also holds counts by tool name, actions per hour (ET) for the last 72 hours, the number of sessions (no ids), the first and last timestamps, the claude-bridge chain height and verify result, this repo's chain verify result, and the number of chains in the Cosmos registry. Counts only. The Actions tab renders it.
+
 ## Play: sync
-`./run.exe sync "message"` · Secret/PII scan, commit, fast-forward pull, push. Never force.
+`./run.exe sync "message"` · Refreshes the actions first, then runs the secret/PII scan, commit, fast-forward pull and push. Never force. Because `ask` ends in `sync`, every ask updates the Actions tab too.
 
 ## Play: cosmos
 `./run.exe cosmos` · Verifies `ledger/cosmos_chain.jsonl`. The Cosmos real-time writer appends a double-ledger pair whenever the tree changes.
