@@ -1,31 +1,31 @@
 {
  "schema": "excuse-my-recursion.actions-summary/v1",
- "generated_et": "2026-12-07 11:07 AM ET",
- "generated_utc": "2026-12-07T16:07:16Z",
+ "generated_et": "2026-12-07 11:12 AM ET",
+ "generated_utc": "2026-12-07T16:12:17Z",
  "source": "the shared Claude action feed that the Claude Code hooks write on the studio host (GbotAR0 bridge)",
  "privacy": "aggregates only: counts by hook event, tool name and hour, plus a session count. No summaries, commands, arguments, paths, session ids, prompt text or other free text from the feed.",
  "feed": {
-  "entries": 12359,
+  "entries": 12423,
   "skipped_lines": 0,
   "distinct_sessions": 125,
   "first_utc": "2026-12-03T21:48:54Z",
-  "last_utc": "2026-12-07T16:07:09Z",
+  "last_utc": "2026-12-07T16:12:16Z",
   "first_et": "2026-12-03 4:48 PM ET",
-  "last_et": "2026-12-07 11:07 AM ET"
+  "last_et": "2026-12-07 11:12 AM ET"
  },
  "by_side": {
   "edgar_prompts": 356,
-  "tool_actions": 11389,
+  "tool_actions": 11446,
   "turn_ends": 283,
   "subagent_ends": 103,
-  "task_events": 191,
+  "task_events": 198,
   "other": 37
  },
  "by_hook_event": {
-  "PostToolUse": 11328,
+  "PostToolUse": 11385,
   "UserPromptSubmit": 355,
   "Stop": 282,
-  "TaskEvent": 191,
+  "TaskEvent": 198,
   "SubagentStop": 103,
   "postToolUse": 61,
   "SessionStart": 20,
@@ -43,7 +43,7 @@
   },
   {
    "tool": "Bash",
-   "count": 2325
+   "count": 2341
   },
   {
    "tool": "write",
@@ -51,7 +51,7 @@
   },
   {
    "tool": "chrome:browser_batch",
-   "count": 1153
+   "count": 1176
   },
   {
    "tool": "read_file",
@@ -63,7 +63,7 @@
   },
   {
    "tool": "chrome:file_upload",
-   "count": 220
+   "count": 223
   },
   {
    "tool": "ccd_turn:update_plan",
@@ -71,7 +71,7 @@
   },
   {
    "tool": "chrome:javascript_tool",
-   "count": 176
+   "count": 184
   },
   {
    "tool": "list_dir",
@@ -79,7 +79,7 @@
   },
   {
    "tool": "Read",
-   "count": 136
+   "count": 138
   },
   {
    "tool": "Write",
@@ -98,16 +98,16 @@
    "count": 41
   },
   {
+   "tool": "chrome:computer",
+   "count": 41
+  },
+  {
    "tool": "search_replace",
    "count": 41
   },
   {
-   "tool": "chrome:computer",
-   "count": 39
-  },
-  {
    "tool": "chrome:find",
-   "count": 34
+   "count": 36
   },
   {
    "tool": "search_tool",
@@ -115,7 +115,7 @@
   },
   {
    "tool": "chrome:tabs_context_mcp",
-   "count": 23
+   "count": 24
   },
   {
    "tool": "SubagentHandback",
@@ -339,9 +339,9 @@
   "timezone": "America/New_York",
   "window_start_et": "2026-12-04 12:00",
   "window_end_et": "2026-12-07 11:00",
-  "tools": 11269,
+  "tools": 11326,
   "prompts": 345,
-  "other": 598,
+  "other": 605,
   "distinct_sessions": 118,
   "buckets": [
    {
@@ -772,33 +772,33 @@
    },
    {
     "hour_et": "2026-12-07 11:00",
-    "tools": 85,
+    "tools": 142,
     "prompts": 1,
-    "other": 4
+    "other": 11
    }
   ]
  },
  "cosmos": {
   "claude_bridge": {
    "verify": "NOT-VALID",
-   "entries": 24718,
-   "height": 24705,
-   "last_entry_utc": "2026-12-07T16:07:09Z",
+   "entries": 24846,
+   "height": 24833,
+   "last_entry_utc": "2026-12-07T16:12:16Z",
    "chain_id": "claude-bridge-ledger-1",
    "owner_verify": "VALID-FORKED",
    "audited_forks": 6
   },
   "this_repo": {
    "verify": "VALID",
-   "entries": 242,
-   "height": 241,
-   "last_entry_utc": "2026-12-07T16:06:35Z",
+   "entries": 244,
+   "height": 243,
+   "last_entry_utc": "2026-12-07T16:11:45Z",
    "chain_id": "excuse-my-recursion-ledger-1"
   },
   "registry_chains": 23
  },
  "this_repo": {
   "ollama_reads": 1,
-  "commits": 235
+  "commits": 237
  }
 }
