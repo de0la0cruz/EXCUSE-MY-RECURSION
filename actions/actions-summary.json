@@ -1,31 +1,31 @@
 {
  "schema": "excuse-my-recursion.actions-summary/v1",
- "generated_et": "2026-12-07 11:37 AM ET",
- "generated_utc": "2026-12-07T16:37:21Z",
+ "generated_et": "2026-12-07 11:42 AM ET",
+ "generated_utc": "2026-12-07T16:42:21Z",
  "source": "the shared Claude action feed that the Claude Code hooks write on the studio host (GbotAR0 bridge)",
  "privacy": "aggregates only: counts by hook event, tool name and hour, plus a session count. No summaries, commands, arguments, paths, session ids, prompt text or other free text from the feed.",
  "feed": {
-  "entries": 12498,
+  "entries": 12500,
   "skipped_lines": 0,
   "distinct_sessions": 125,
   "first_utc": "2026-12-03T21:48:54Z",
-  "last_utc": "2026-12-07T16:24:59Z",
+  "last_utc": "2026-12-07T16:38:11Z",
   "first_et": "2026-12-03 4:48 PM ET",
-  "last_et": "2026-12-07 11:24 AM ET"
+  "last_et": "2026-12-07 11:38 AM ET"
  },
  "by_side": {
   "edgar_prompts": 357,
   "tool_actions": 11509,
   "turn_ends": 286,
   "subagent_ends": 104,
-  "task_events": 204,
+  "task_events": 206,
   "other": 38
  },
  "by_hook_event": {
   "PostToolUse": 11448,
   "UserPromptSubmit": 356,
   "Stop": 285,
-  "TaskEvent": 204,
+  "TaskEvent": 206,
   "SubagentStop": 104,
   "postToolUse": 61,
   "SessionStart": 20,
@@ -341,7 +341,7 @@
   "window_end_et": "2026-12-07 11:00",
   "tools": 11389,
   "prompts": 346,
-  "other": 616,
+  "other": 618,
   "distinct_sessions": 118,
   "buckets": [
    {
@@ -774,31 +774,31 @@
     "hour_et": "2026-12-07 11:00",
     "tools": 205,
     "prompts": 2,
-    "other": 22
+    "other": 24
    }
   ]
  },
  "cosmos": {
   "claude_bridge": {
    "verify": "NOT-VALID",
-   "entries": 24996,
-   "height": 24983,
-   "last_entry_utc": "2026-12-07T16:24:59Z",
+   "entries": 25000,
+   "height": 24987,
+   "last_entry_utc": "2026-12-07T16:38:11Z",
    "chain_id": "claude-bridge-ledger-1",
    "owner_verify": "VALID-FORKED",
    "audited_forks": 6
   },
   "this_repo": {
    "verify": "VALID",
-   "entries": 252,
-   "height": 251,
-   "last_entry_utc": "2026-12-07T16:32:24Z",
+   "entries": 254,
+   "height": 253,
+   "last_entry_utc": "2026-12-07T16:37:33Z",
    "chain_id": "excuse-my-recursion-ledger-1"
   },
   "registry_chains": 23
  },
  "this_repo": {
   "ollama_reads": 1,
-  "commits": 246
+  "commits": 248
  }
 }
